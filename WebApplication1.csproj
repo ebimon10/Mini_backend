@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<UserSecretsId>aspnet-WebApplication1-906951ab-6abe-4514-9f70-299949e69353</UserSecretsId>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="10.0.15" NoWarn="NU1605" />
+		<PackageReference Include="Microsoft.AspNetCore.Authentication.OpenIdConnect" Version="10.0.15" NoWarn="NU1605" />
+		<PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="10.0.*" />
+		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.15" />
+		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.15" />
+		<PackageReference Include="Microsoft.Identity.Web" Version="3.15.1" />
+		<PackageReference Include="Microsoft.Identity.Web.DownstreamApi" Version="3.15.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<ProjectReference Include="MiniShop.Data\MiniShop.Data.csproj" />
+		<ProjectReference Include="MiniShop.Models\MiniShop.Models.csproj" />
+		<ProjectReference Include="MiniShop.Repository\MiniShop.Repository.csproj" />
+		<ProjectReference Include="MiniShop.Service\MiniShop.Service.csproj" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="MiniShop.API/**/*.cs" />
+		<Compile Remove="MiniShop.Data/**/*.cs" />
+		<Compile Remove="MiniShop.Models/**/*.cs" />
+		<Compile Remove="MiniShop.Repository/**/*.cs" />
+		<Compile Remove="MiniShop.Service/**/*.cs" />
+
+		<Compile Remove="**/obj/**/*.cs" />
+		<Compile Remove="**/bin/**/*.cs" />
+	</ItemGroup>
+</Project>

@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="MiniShop.API/MiniShop.API.csproj" />
+  <Project Path="MiniShop.Data/MiniShop.Data.csproj" />
+  <Project Path="MiniShop.Models/MiniShop.Models.csproj" />
+  <Project Path="MiniShop.Repository/MiniShop.Repository.csproj" />
+  <Project Path="MiniShop.Service/MiniShop.Service.csproj" />
+</Solution>
