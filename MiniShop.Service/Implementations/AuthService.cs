@@ -8,19 +8,24 @@ using MiniShop.Service.Interfaces;
 
 namespace MiniShop.Service.Implementations;
 
+
+
 public class AuthService : IAuthService
 {
     private readonly IUserRepository _userRepo;
     private readonly IJwtService _jwtService;
+    private readonly IEncryptionService _encryptionService;
     private readonly IConfiguration _config;
 
     public AuthService(
         IUserRepository userRepo,
         IJwtService jwtService,
+        IEncryptionService encryptionService,
         IConfiguration config)
     {
         _userRepo = userRepo;
         _jwtService = jwtService;
+        _encryptionService = encryptionService;
         _config = config;
     }
 
@@ -48,7 +53,7 @@ public class AuthService : IAuthService
             Email = dto.Email,
             FullName = dto.FullName.Trim(),
             Address = dto.Address.Trim(),
-            EncryptedPhone = dto.Phone.Trim() // Encrypted with AES-256-GCM in Chapter 8
+            EncryptedPhone = _encryptionService.Encrypt(dto.Phone.Trim()) // Encrypted with AES-256-GCM in Chapter 8
         };
 
         var createResult = await _userRepo.CreateUserAsync(user, dto.Password);
